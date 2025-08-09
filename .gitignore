@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Python environment variables files
+.env
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Docker files
+**/Dockerfile*
+**/docker-compose.yml
+
+# Logs and databases
+*.log
+*.sqlite3
+mlruns/
+
+# VS Code
+.vscode/
+
+# MacOS files
+.DS_Store
+
+# PyCharm
+.idea/
+
