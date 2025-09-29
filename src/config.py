@@ -1,12 +1,24 @@
+# config.py
 CONFIG = {
     "experiment_name": "WineQuality_ML",
     "mlflow_tracking_uri": "http://localhost:5000",
+    "mlflow_model_path": "model",  # Default artifact path for the final model
     "test_size": 0.2,
     "random_state": 42,
     "developer": "Mariana",
     "model_type": "RandomForest",  # Default, can be overridden by Optuna
 
-    "n_trials": 20,  # Added number of Optuna trials here
+    "n_trials": 20,  # Number of Optuna trials
+    
+    # Feature sets to test
+    "feature_sets": {
+    # "all_features": None,  # Use all features
+    "top_3_features": ['alcohol', 'density', 'volatile_acidity'],
+    "top_5_features": ['alcohol', 'density', 'volatile_acidity', 'chlorides', 'citric_acid'],
+    # "top_7_features": ['alcohol', 'density', 'volatile_acidity', 'chlorides', 'citric_acid', 'fixed_acidity', 'free_sulfur_dioxide']
+    },
+    
+    "resampling_strategies": ["none", "SMOTE"],
 
     "model_params": {
         "RandomForest": {

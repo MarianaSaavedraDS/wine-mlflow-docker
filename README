@@ -1,0 +1,14 @@
+# Activate virtual environment
+Write-Host "Activating virtual environment..."
+.\.venv\Scripts\Activate.ps1
+
+# Start MLflow UI in background
+Write-Host "Starting MLflow UI at http://localhost:5000..."
+Start-Process powershell -ArgumentList "mlflow ui --host 0.0.0.0 --port 5000"
+
+# Give MLflow a few seconds to start
+Start-Sleep -Seconds 5
+
+# Run training script
+Write-Host "Running Optuna training..."
+python src\train_Optuna.py --n_trials 10 --cv_folds 3 --cv_n_jobs 2
